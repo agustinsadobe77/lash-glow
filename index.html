@@ -168,7 +168,7 @@ h1{font-size:clamp(44px,8vw,84px) !important}
 <section id="turnos" style="padding:96px 24px;box-sizing:border-box">
 <div style="max-width:760px;margin:0 auto;text-align:center">
 <h2 style="margin:0 0 16px;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:56px">Reservá tu turno</h2>
-<p style="margin:0 auto 40px;max-width:520px;color:#6E5A5E;font-size:18px;line-height:1.6">Atiendo de lunes a sábado en Balcarce y Mar del Plata. Elegí el lugar, el servicio, el día y el horario: se arma el mensaje completo y lo enviás por WhatsApp para que te confirme.</p>
+<p style="margin:0 auto 40px;max-width:520px;color:#6E5A5E;font-size:18px;line-height:1.6">Atiendo de lunes a sábado en Balcarce y Mar del Plata. Elegí el lugar, el servicio, el día y el horario, dejá tu teléfono y enviá el mensaje por WhatsApp para que te confirme.</p>
 </div>
 <div style="max-width:760px;margin:0 auto;background:#FFFFFF;border-radius:24px;padding:40px;box-sizing:border-box;text-align:left;display:flex;flex-direction:column;gap:32px">
 <div style="display:flex;flex-direction:column;gap:10px">
@@ -179,13 +179,19 @@ h1{font-size:clamp(44px,8vw,84px) !important}
 <div style="display:flex;flex-direction:column;gap:10px"><div style="font-weight:700;font-size:15px">Lugar</div><div id="ciudad-opts" style="display:flex;flex-wrap:wrap;gap:10px"></div></div>
 <div style="display:flex;flex-direction:column;gap:10px"><div style="font-weight:700;font-size:15px">Día (lunes a sábado)</div><div id="dia-opts" style="display:flex;flex-wrap:wrap;gap:10px"></div></div>
 <div style="display:flex;flex-direction:column;gap:10px"><div style="font-weight:700;font-size:15px">Horario</div><div id="hora-opts" style="display:flex;flex-wrap:wrap;gap:10px"></div><p style="margin:0;font-size:13px;color:#6E5A5E;line-height:1.5">Cada turno dura 2 horas, por eso también se bloquea el horario siguiente.</p></div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<label for="telefono" style="font-weight:700;font-size:15px">Tu teléfono (WhatsApp)</label>
+<input id="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ej: 2266 45-6789" style="font-family:'DM Sans',sans-serif;font-size:16px;padding:14px 16px;border:1.5px solid #E5CFCB;border-radius:12px;color:#3B2A2E;background:#FFFFFF;box-sizing:border-box;width:100%">
+<p style="margin:0;font-size:13px;color:#6E5A5E;line-height:1.5">Así sé quién reserva y puedo escribirte si hace falta.</p>
+</div>
 <div id="preview-box" style="display:none;flex-direction:column;gap:10px">
 <div style="font-weight:700;font-size:15px">Así va a llegar tu mensaje</div>
 <div id="preview" style="white-space:pre-line;background:#FBF3F1;border-radius:16px;padding:20px 24px;font-size:15px;line-height:1.6;color:#3B2A2E"></div>
 </div>
 <div id="aviso" role="alert" style="display:none;background:#F3D9DD;color:#7A3640;border-radius:12px;padding:14px 18px;font-size:15px;line-height:1.5"></div>
-<a id="enviar" href="#" style="display:none;background:#A8606B;color:#FFFFFF;padding:18px 32px;border-radius:999px;font-weight:700;font-size:17px;text-align:center">Enviar reserva por WhatsApp</a>
-<button id="pendiente" type="button" disabled style="font-family:'DM Sans',sans-serif;background:#EBDAD7;color:#5A4549;padding:18px 32px;border:none;border-radius:999px;font-weight:700;font-size:17px">Completá nombre, servicio, lugar, día y horario</button>
+<a id="enviar" href="#" style="display:none;background:#A8606B;color:#FFFFFF;padding:18px 32px;border-radius:999px;font-weight:700;font-size:17px;text-align:center;cursor:pointer">Enviar reserva por WhatsApp</a>
+<button id="pendiente" type="button" disabled style="font-family:'DM Sans',sans-serif;background:#EBDAD7;color:#5A4549;padding:18px 32px;border:none;border-radius:999px;font-weight:700;font-size:17px">Completá nombre, teléfono, servicio, lugar, día y horario</button>
+<p style="margin:0;font-size:13px;color:#6E5A5E;line-height:1.5">Al tocar el botón se abre WhatsApp con el mensaje listo: acordate de tocar <strong>Enviar</strong> ahí para que me llegue la reserva.</p>
 </div>
 <p style="max-width:760px;margin:24px auto 0;text-align:center;color:#6E5A5E;font-size:15px">¿Preferís escribir directo? WhatsApp 2266 46-7982 o <a href="https://www.instagram.com/lashglow_as" style="color:#A8606B;font-weight:700">@lashglow_as</a> en Instagram.</p>
 </section>
@@ -326,9 +332,12 @@ window.addEventListener('DOMContentLoaded', function() {
 
     var nameInput = document.getElementById('nombre');
     var name = nameInput ? nameInput.value.trim() : '';
+    var phoneInput = document.getElementById('telefono');
+    var phone = phoneInput ? phoneInput.value.trim() : '';
+    var phoneDigits = phone.replace(/\D/g, '');
     var svc = services.filter(function (x) { return x.id === st.service; })[0];
     var day = days.filter(function (x) { return x.id === st.date; })[0];
-    var complete = !!(name && svc && st.city && day && st.time);
+    var complete = !!(name && phoneDigits.length >= 6 && svc && st.city && day && st.time);
 
     var box = document.getElementById('preview-box');
     var send = document.getElementById('enviar');
@@ -338,6 +347,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var msg = '¡Hola! Te escribo desde la página web para reservar un turno.\n\n' +
         'Estos son los datos que elegí:\n' +
         '• *Nombre:* ' + name + '\n' +
+        '• *Teléfono:* ' + phone + '\n' +
         '• *Servicio:* ' + svc.label + '\n' +
         '• *Lugar:* ' + st.city + '\n' +
         '• *Día:* ' + day.text + '\n' +
@@ -348,6 +358,7 @@ window.addEventListener('DOMContentLoaded', function() {
       document.getElementById('preview').textContent = msg;
       send.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
       send.dataset.name = name;
+      send.dataset.phone = phone;
       send.dataset.service = svc.label;
       box.style.display = 'flex';
       send.style.display = 'block';
@@ -369,30 +380,63 @@ window.addEventListener('DOMContentLoaded', function() {
   }
 
   document.getElementById('enviar').addEventListener('click', function (e) {
-    if (!AGENDA_URL) return;
     e.preventDefault();
     var a = this;
-    var href = a.href;
+    var nameInput = document.getElementById('nombre');
+    var phoneInput = document.getElementById('telefono');
+    var name = nameInput ? nameInput.value.trim() : '';
+    var phone = phoneInput ? phoneInput.value.trim() : '';
+    var phoneDigits = phone.replace(/\D/g, '');
+
+    if (!name) {
+      aviso('Escribí tu nombre para continuar.');
+      if (nameInput) nameInput.focus();
+      return;
+    }
+    if (phoneDigits.length < 6) {
+      aviso('Escribí un teléfono válido (con código de área) para que pueda contactarte.');
+      if (phoneInput) phoneInput.focus();
+      return;
+    }
+    if (!st.date || !st.time || !st.city || !st.service) {
+      aviso('Completá servicio, lugar, día y horario.');
+      return;
+    }
+    if (isBusy(st.date, st.time)) {
+      busy[st.date + '|' + st.time] = 1;
+      render();
+      aviso('Ese horario se acaba de ocupar. Elegí otro y volvé a enviar.');
+      return;
+    }
+
     aviso('');
-    a.style.opacity = '.6';
-    var body = JSON.stringify({ d: st.date, t: st.time, city: st.city, name: a.dataset.name, service: a.dataset.service });
-    fetch(AGENDA_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body })
-      .then(function (r) { return r.json(); })
-      .then(function (j) {
-        a.style.opacity = '';
-        if (j && j.ok === false && j.error === 'ocupado') {
+
+    // Primero abrimos WhatsApp (aprovechando el clic) para que el mensaje salga sí o sí.
+    var href = a.href;
+    var win = window.open(href, '_blank');
+    if (!win) window.location.href = href;
+
+    // Después registramos el turno en la agenda para que quede bloqueado.
+    if (AGENDA_URL) {
+      var body = JSON.stringify({ d: st.date, t: st.time, city: st.city, name: name, phone: phone, service: a.dataset.service });
+      fetch(AGENDA_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body, keepalive: true })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (j && j.ok === false && j.error === 'ocupado') {
+            busy[st.date + '|' + st.time] = 1;
+            render();
+            aviso('Ojo: ese horario se acaba de ocupar. Escribime por WhatsApp y buscamos otro.');
+            return;
+          }
           busy[st.date + '|' + st.time] = 1;
-          render();
-          aviso('Ese horario se acaba de ocupar. Elegí otro y volvé a enviar.');
-          return;
-        }
-        busy[st.date + '|' + st.time] = 1;
-        window.location.href = href;
-      })
-      .catch(function () { a.style.opacity = ''; window.location.href = href; });
+        })
+        .catch(function () {});
+    }
   });
 
   document.getElementById('nombre').addEventListener('input', render);
+  var telInput = document.getElementById('telefono');
+  if (telInput) telInput.addEventListener('input', render);
 
   var lightbox = document.getElementById('lightbox');
   var lightboxImg = document.getElementById('lightbox-img');
