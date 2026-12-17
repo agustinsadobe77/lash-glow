@@ -18,31 +18,17 @@
       "active": true
     },
     {
-      "id": "laminado",
-      "name": "Laminado de cejas",
-      "description": "Cejas ordenadas, llenas y con forma, con un acabado prolijo.",
-      "priceArs": 0,
-      "active": true
-    },
-    {
       "id": "perfilado",
       "name": "Perfilado de cejas",
       "description": "Diseño y limpieza de cejas para enmarcar tu rostro.",
-      "priceArs": 0,
+      "priceArs": 5000,
       "active": true
     },
     {
       "id": "perfilado-laminado",
       "name": "Perfilado y laminado",
       "description": "El combo ideal para unas cejas perfectas y definidas.",
-      "priceArs": 5000,
-      "active": true
-    },
-    {
-      "id": "permanente",
-      "name": "Permanente",
-      "description": "Consultá por este servicio y te cuento cómo funciona.",
-      "priceArs": 0,
+      "priceArs": 8000,
       "active": true
     },
     {
@@ -57,6 +43,13 @@
       "name": "Quitar extensiones",
       "description": "Retiro seguro y profesional de extensiones para cuidar tu pestaña natural.",
       "priceArs": 3000,
+      "active": true
+    },
+    {
+      "id": "custom-mxrw3rd1p66m",
+      "name": "extensiones de pestañas volumen",
+      "description": "",
+      "priceArs": 20000,
       "active": true
     }
   ]
