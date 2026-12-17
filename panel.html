@@ -1,0 +1,1584 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#FBF3F1">
+<title>Panel · Lash Glow AS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FBF3F1;
+    --rose: #F3E2DF;
+    --rose-soft: #F8ECE9;
+    --ink: #3B2A2E;
+    --muted: #6E5A5E;
+    --accent: #A8606B;
+    --accent-dark: #8E4D58;
+    --line: #E5CFCB;
+    --line-strong: #D9BDB8;
+    --white: #FFFFFF;
+    --ok: #2F6B4F;
+    --ok-soft: #E6F2EC;
+    --warn: #7A5A12;
+    --warn-soft: #FBEFD5;
+    --danger: #9E3A44;
+    --danger-soft: #F3D9DD;
+    --shadow: 0 18px 44px -24px rgba(59, 42, 46, 0.35);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, p { margin: 0; }
+  button, input, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  a { color: inherit; }
+
+  :focus-visible {
+    outline: 2.5px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(251, 243, 241, 0.93);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .topbar-inner {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+  }
+
+  .brand-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .brand {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .brand em {
+    font-style: italic;
+    font-weight: 500;
+    color: var(--accent);
+  }
+
+  .brand-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--rose);
+    color: var(--accent-dark);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+
+  .top-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 9px 18px;
+    border-radius: 999px;
+    border: 1.5px solid transparent;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+  }
+
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .btn--primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  .btn--ghost {
+    background: var(--white);
+    border-color: var(--line);
+    color: var(--ink);
+  }
+
+  .btn--accent-ghost {
+    background: var(--white);
+    border-color: var(--accent);
+    color: var(--accent-dark);
+  }
+
+  .btn--danger-ghost {
+    background: transparent;
+    border-color: transparent;
+    color: var(--danger);
+  }
+
+  .btn--sm { min-height: 36px; padding: 7px 14px; font-size: 13px; }
+
+  @media (hover: hover) {
+    .btn--primary:hover:not(:disabled) { background: var(--accent-dark); border-color: var(--accent-dark); }
+    .btn--ghost:hover:not(:disabled) { background: var(--rose-soft); border-color: var(--line-strong); }
+    .btn--accent-ghost:hover:not(:disabled) { background: var(--rose-soft); }
+    .btn--danger-ghost:hover:not(:disabled) { background: var(--danger-soft); }
+    .icon-btn:hover { background: var(--rose-soft); }
+    .icon-btn--danger:hover { background: var(--danger-soft); color: var(--danger); }
+  }
+
+  main {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 28px 20px 130px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .page-head { display: flex; flex-direction: column; gap: 8px; padding: 4px 2px 0; }
+
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 500;
+    font-size: clamp(38px, 6vw, 52px);
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+  }
+
+  .page-sub { color: var(--muted); font-size: 16px; max-width: 62ch; }
+
+  .notice {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 14px 16px;
+    border-radius: 18px;
+    background: var(--rose);
+    border: 1px solid var(--line);
+    color: #5A4045;
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+
+  .notice svg { flex: none; margin-top: 2px; color: var(--accent-dark); }
+  .notice strong { color: var(--ink); }
+
+  .card {
+    background: var(--white);
+    border-radius: 24px;
+    padding: 24px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    box-shadow: 0 1px 0 rgba(59, 42, 46, 0.03);
+    border: 1px solid rgba(229, 207, 203, 0.55);
+  }
+
+  .card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+  }
+
+  .card-head h2 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 600;
+    font-size: 30px;
+    line-height: 1.1;
+  }
+
+  .card-head p {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 14.5px;
+    line-height: 1.5;
+    max-width: 60ch;
+  }
+
+  .fields-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+
+  .field label {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .field .optional { color: var(--muted); font-weight: 500; font-size: 12.5px; margin-left: 4px; }
+
+  .input, .textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid var(--line);
+    border-radius: 14px;
+    background: var(--white);
+    font-size: 16px;
+    color: var(--ink);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .textarea { resize: vertical; min-height: 92px; line-height: 1.55; }
+
+  .input::placeholder, .textarea::placeholder { color: #9C888B; opacity: 1; }
+
+  .input:focus, .textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3.5px rgba(168, 96, 107, 0.16);
+  }
+
+  .input.is-invalid, .textarea.is-invalid {
+    border-color: var(--danger);
+    box-shadow: 0 0 0 3.5px rgba(158, 58, 68, 0.12);
+  }
+
+  .help { font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+  .field-error { font-size: 13px; font-weight: 600; color: var(--danger); line-height: 1.4; }
+
+  .ig-wrap { position: relative; }
+  .ig-prefix {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-weight: 700;
+    pointer-events: none;
+  }
+  .ig-wrap .input { padding-left: 30px; }
+
+  /* ── Lista de servicios ─────────────────────────────── */
+
+  .services-list { display: flex; flex-direction: column; gap: 10px; }
+
+  .svc-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 14px 16px;
+    border: 1.5px solid var(--line);
+    border-radius: 18px;
+    background: var(--white);
+  }
+
+  .svc-row.is-hidden-svc { background: #FDF8F7; }
+
+  .svc-main { min-width: 0; display: flex; flex-direction: column; gap: 4px; flex: 1 1 auto; }
+
+  .svc-title { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+
+  .svc-title h3 { font-size: 16.5px; font-weight: 700; line-height: 1.3; }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1.25;
+    background: var(--warn-soft);
+    color: var(--warn);
+  }
+
+  .svc-desc {
+    color: var(--muted);
+    font-size: 13.5px;
+    line-height: 1.45;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .svc-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+
+  .price-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--rose);
+    color: var(--accent-dark);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .price-pill--ask {
+    background: #F4EFEC;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .svc-side { display: flex; align-items: center; gap: 4px; flex: none; }
+
+  .svc-toggle-label { font-size: 12.5px; color: var(--muted); margin-right: 4px; white-space: nowrap; }
+
+  .switch {
+    position: relative;
+    width: 42px;
+    height: 25px;
+    padding: 0;
+    border: none;
+    border-radius: 999px;
+    background: var(--line-strong);
+    transition: background-color 0.18s ease;
+    flex: none;
+  }
+
+  .switch-knob {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(59, 42, 46, 0.3);
+    transition: transform 0.18s ease;
+  }
+
+  .switch[aria-checked='true'] { background: var(--accent); }
+  .switch[aria-checked='true'] .switch-knob { transform: translateX(17px); }
+
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ink);
+    flex: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .icon-btn--danger { color: var(--danger); }
+
+  .card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 2px;
+  }
+
+  .card-foot p { color: var(--muted); font-size: 13.5px; line-height: 1.5; max-width: 56ch; }
+
+  /* ── Turnos ─────────────────────────────────────────── */
+
+  .turnos-card {
+    background: var(--rose);
+    border-color: transparent;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px 22px;
+  }
+
+  .turnos-card h2 { font-size: 27px; margin-bottom: 4px; }
+  .turnos-card p { color: #5A4045; font-size: 14.5px; line-height: 1.55; max-width: 58ch; }
+
+  /* ── Publicar ──────────────────────────────────────── */
+
+  .publish-state {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.3;
+    white-space: nowrap;
+    background: var(--ok-soft);
+    color: var(--ok);
+  }
+
+  .publish-state.is-pending {
+    background: var(--warn-soft);
+    color: var(--warn);
+  }
+
+  .publish-box {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px 18px;
+    border: 1.5px solid var(--line);
+    border-radius: 18px;
+    background: #FFFDFC;
+  }
+
+  .publish-box > div > strong { font-size: 14.5px; }
+  .publish-box > div > .help { margin-top: 3px; }
+
+  .token-row { display: flex; align-items: center; gap: 8px; }
+  .token-row .input { flex: 1 1 auto; min-width: 0; }
+
+  .publish-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+
+  .publish-log {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+  }
+
+  .publish-log.is-error { color: var(--danger); font-weight: 600; }
+  .publish-log.is-ok { color: var(--ok); font-weight: 600; }
+  .publish-log a { color: var(--accent-dark); font-weight: 700; }
+
+  details.gh-details, details.gh-help { font-size: 13.5px; color: var(--muted); }
+  details.gh-details summary, details.gh-help summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+  details.gh-details[open] summary, details.gh-help[open] summary { margin-bottom: 10px; }
+  details.gh-help ol { margin: 0; padding-left: 20px; line-height: 1.65; }
+  details.gh-help li + li { margin-top: 4px; }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--rose-soft);
+    padding: 1px 5px;
+    border-radius: 6px;
+    overflow-wrap: anywhere;
+  }
+
+  /* ── Barra de guardar ───────────────────────────────── */
+
+  .save-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.97);
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -14px 34px -18px rgba(59, 42, 46, 0.35);
+    padding: 12px 20px;
+    transform: translateY(115%);
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+
+  .save-bar.is-visible { transform: translateY(0); pointer-events: auto; }
+
+  .save-bar-inner {
+    max-width: 980px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+  }
+
+  .save-bar-text { display: flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 700; }
+  .save-bar-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); flex: none; }
+  .save-bar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+  /* ── Modal de servicio ──────────────────────────────── */
+
+  dialog.sheet {
+    padding: 0;
+    border: none;
+    background: transparent;
+    max-width: none;
+    max-height: none;
+    overflow: visible;
+  }
+
+  dialog.sheet::backdrop {
+    background: rgba(59, 42, 46, 0.46);
+    backdrop-filter: blur(2px);
+  }
+
+  .sheet-card {
+    width: min(480px, calc(100vw - 28px));
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    background: var(--white);
+    border-radius: 24px;
+    padding: 22px 22px 20px;
+    box-shadow: 0 28px 70px -20px rgba(59, 42, 46, 0.45);
+    margin: auto;
+  }
+
+  .sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+
+  .sheet-head h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 30px; line-height: 1.05; }
+
+  .sheet-form { display: flex; flex-direction: column; gap: 14px; }
+
+  .money-wrap { position: relative; }
+
+  .money-prefix, .money-suffix {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+    pointer-events: none;
+  }
+
+  .money-prefix { left: 14px; }
+  .money-suffix { right: 14px; font-size: 11px; letter-spacing: 0.08em; }
+  .money-wrap .input { padding-left: 30px; padding-right: 48px; }
+
+  .switch-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 16px;
+    background: var(--bg);
+  }
+
+  .switch-row strong { display: block; font-size: 14px; }
+  .switch-row span { display: block; font-size: 12.5px; color: var(--muted); line-height: 1.4; margin-top: 1px; }
+
+  .sheet-actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+
+  /* ── Toast ──────────────────────────────────────────── */
+
+  .toast {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    z-index: 90;
+    transform: translate(-50%, -14px);
+    opacity: 0;
+    pointer-events: none;
+    max-width: calc(100vw - 28px);
+    padding: 11px 18px;
+    border-radius: 16px;
+    background: var(--ink);
+    color: #FBF3F1;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+    box-shadow: var(--shadow);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+  .toast.is-error { background: #7A3640; }
+
+  .page-foot { padding: 2px 2px 0; color: var(--muted); font-size: 12.5px; text-align: center; line-height: 1.5; }
+
+  @media (max-width: 640px) {
+    main { padding: 22px 14px 150px; gap: 18px; }
+    .topbar-inner { padding: 10px 14px; }
+    .card { padding: 20px 16px; border-radius: 22px; }
+    .fields-grid { grid-template-columns: 1fr; }
+    .svc-row { flex-direction: column; align-items: stretch; gap: 10px; padding: 14px; }
+    .svc-side { justify-content: flex-end; flex-wrap: wrap; }
+    .svc-toggle-label { margin-right: auto; }
+    .turnos-card { flex-direction: column; align-items: flex-start; }
+    .save-bar { padding: 10px 14px; }
+    .save-bar-actions { width: 100%; }
+    .save-bar-actions .btn { flex: 1 1 auto; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: 0.01ms !important; }
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-wrap">
+        <div class="brand">AS <em>Lash Lift</em></div>
+        <span class="brand-chip">Panel</span>
+      </div>
+      <nav class="top-links" aria-label="Accesos del panel">
+        <a class="btn btn--ghost btn--sm" href="/" target="_blank" rel="noopener" id="view-page-link">Ver página</a>
+        <a class="btn btn--ghost btn--sm" href="/admin">Turnos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-head">
+      <p class="eyebrow">Tu página de Lash Glow</p>
+      <h1>Editá tu página</h1>
+      <p class="page-sub">Cambiá los textos, los servicios y los precios. Primero guardás el borrador y después lo publicás para que lo vean todos.</p>
+    </div>
+
+    <div class="notice" role="note">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+      <div>
+        <strong>Guardar no publica.</strong> «Guardar cambios» guarda un borrador en este navegador para que lo veas en tu página. Para que el cambio lo vean todos los que entran, publicalo abajo en <a href="#publicar" style="font-weight:700;color:var(--accent-dark)">Publicar cambios</a>.
+      </div>
+    </div>
+
+    <!-- Textos -->
+    <section class="card" aria-labelledby="textos-title">
+      <div class="card-head">
+        <div>
+          <h2 id="textos-title">Textos y contacto</h2>
+          <p>La frase que se ve debajo del título y los datos de contacto de tu página.</p>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="hero-copy-input">Frase debajo del título</label>
+        <textarea id="hero-copy-input" class="textarea" rows="3" maxlength="320" placeholder="Lifting, laminado y perfilado hechos con cuidado..."></textarea>
+        <p id="hero-error" class="field-error" hidden></p>
+        <p class="help">Es el texto que aparece debajo de «Una mirada con personalidad, sin vueltas.».</p>
+      </div>
+
+      <div class="fields-grid">
+        <div class="field">
+          <label for="cfg-whatsapp">WhatsApp</label>
+          <input id="cfg-whatsapp" class="input" type="tel" inputmode="numeric" autocomplete="off" placeholder="5492266467982">
+          <p id="whatsapp-error" class="field-error" hidden></p>
+          <p class="help">Con código de país y área, sin + ni espacios. Ej: 5492266467982.</p>
+        </div>
+
+        <div class="field">
+          <label for="cfg-instagram">Instagram <span class="optional">Opcional</span></label>
+          <div class="ig-wrap">
+            <span class="ig-prefix" aria-hidden="true">@</span>
+            <input id="cfg-instagram" class="input" type="text" autocomplete="off" spellcheck="false" placeholder="lashglow_as" maxlength="60">
+          </div>
+          <p id="instagram-error" class="field-error" hidden></p>
+          <p class="help">Tu usuario sin @. Si lo dejás vacío, se oculta de la página.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Servicios y precios -->
+    <section class="card" aria-labelledby="servicios-title">
+      <div class="card-head">
+        <div>
+          <h2 id="servicios-title">Servicios y precios</h2>
+          <p>Estos servicios aparecen en la sección de precios y en las opciones del formulario de turnos. Si un precio queda en 0, se muestra como «a consultar» y no aparece en las tarjetas de precios.</p>
+        </div>
+        <button type="button" class="btn btn--accent-ghost btn--sm" id="add-service">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          Agregar servicio
+        </button>
+      </div>
+      <div class="services-list" id="services-list"></div>
+    </section>
+
+    <!-- Publicar -->
+    <section class="card" id="publicar" aria-labelledby="publicar-title">
+      <div class="card-head">
+        <div>
+          <h2 id="publicar-title">Publicar cambios</h2>
+          <p>Lo que guardaste es un borrador de este navegador. Para que los precios, servicios y textos nuevos los vean todos, publicalos.</p>
+        </div>
+        <span class="publish-state" id="publish-state">Consultando…</span>
+      </div>
+
+      <div class="publish-box">
+        <div>
+          <strong>Opción 1 · Publicar directo desde acá</strong>
+          <p class="help">Sube solo el archivo <code>site-config.json</code> a tu repositorio de GitHub. La página se actualiza en 1 o 2 minutos.</p>
+        </div>
+        <div class="field">
+          <label for="gh-token">Token de GitHub</label>
+          <div class="token-row">
+            <input id="gh-token" class="input" type="password" placeholder="github_pat_…" autocomplete="off" spellcheck="false" autocapitalize="off">
+            <button type="button" class="btn btn--ghost btn--sm" id="gh-token-toggle" aria-pressed="false">Mostrar</button>
+          </div>
+          <p id="gh-token-error" class="field-error" hidden></p>
+          <p class="help">Se guarda solo en este navegador. Se usa un token de GitHub con permiso <strong>Contents: Read and write</strong> sobre el repositorio del sitio.</p>
+        </div>
+        <details class="gh-details" id="gh-details">
+          <summary>Repositorio y rama</summary>
+          <div class="fields-grid">
+            <div class="field">
+              <label for="gh-owner">Usuario u organización</label>
+              <input id="gh-owner" class="input" type="text" autocomplete="off" spellcheck="false">
+            </div>
+            <div class="field">
+              <label for="gh-repo">Repositorio</label>
+              <input id="gh-repo" class="input" type="text" autocomplete="off" spellcheck="false">
+            </div>
+            <div class="field">
+              <label for="gh-branch">Rama</label>
+              <input id="gh-branch" class="input" type="text" autocomplete="off" spellcheck="false">
+            </div>
+          </div>
+        </details>
+        <div class="publish-actions">
+          <button type="button" class="btn btn--primary" id="publish-github-btn">Publicar en GitHub</button>
+          <span class="publish-log" id="publish-log" role="status" aria-live="polite"></span>
+        </div>
+        <details class="gh-help">
+          <summary>¿Cómo consigo el token de GitHub?</summary>
+          <ol>
+            <li>Entrá a GitHub con tu cuenta y abrí <strong>Settings → Developer settings → Personal access tokens → Fine-grained tokens</strong>.</li>
+            <li>Tocá <strong>Generate new token</strong>. En <strong>Repository access</strong> elegí <strong>Only select repositories</strong> y marcá <code>lash-glow</code>.</li>
+            <li>En <strong>Permissions → Repository permissions</strong> buscá <strong>Contents</strong> y poné <strong>Read and write</strong>.</li>
+            <li>Generá el token, copialo (empieza con <code>github_pat_</code>) y pegalo acá arriba.</li>
+          </ol>
+        </details>
+      </div>
+
+      <div class="publish-box">
+        <div>
+          <strong>Opción 2 · Descargar y subir a mano</strong>
+          <p class="help">Descargá <code>site-config.json</code> y subilo a la raíz de tu repositorio en GitHub, reemplazando el que está. Después esperá 1 o 2 minutos.</p>
+        </div>
+        <div class="publish-actions">
+          <button type="button" class="btn btn--ghost" id="download-config">Descargar site-config.json</button>
+          <a class="btn btn--accent-ghost" href="https://github.com/agustinsadobe77/lash-glow/upload/main" target="_blank" rel="noopener" id="github-upload-link">Abrir GitHub para subirlo</a>
+        </div>
+        <p class="help"><strong>Importante la primera vez:</strong> si tu repositorio todavía tiene la página vieja, antes de publicar precios subí una sola vez todos los archivos actualizados (<code>index.html</code>, <code>panel.html</code>, <code>admin.html</code> y <code>site-config.json</code>).</p>
+      </div>
+    </section>
+
+    <!-- Turnos -->
+    <section class="card turnos-card" aria-labelledby="turnos-panel-title">
+      <div>
+        <h2 id="turnos-panel-title">Turnos y agenda</h2>
+        <p>La agenda y las reservas siguen funcionando igual que siempre, con tu Google Sheet. Para ver, confirmar o cancelar turnos entrá al panel de turnos.</p>
+      </div>
+      <a class="btn btn--primary" href="/admin">Abrir panel de turnos</a>
+    </section>
+
+    <!-- Restablecer -->
+    <div class="card-foot">
+      <p>«Restablecer» vuelve a los textos, servicios y precios originales de tu página. Queda como borrador hasta que lo publiques.</p>
+      <button type="button" class="btn btn--danger-ghost btn--sm" id="reset-btn">Restablecer contenido original</button>
+    </div>
+
+    <p class="page-foot">Lash Glow AS · Panel de la página · Si necesitás ayuda con un cambio, escribinos.</p>
+  </main>
+
+  <!-- Barra de guardar -->
+  <div class="save-bar" id="save-bar" role="region" aria-label="Cambios sin guardar">
+    <div class="save-bar-inner">
+      <span class="save-bar-text"><span class="save-bar-dot" aria-hidden="true"></span> Tenés cambios sin guardar</span>
+      <div class="save-bar-actions">
+        <button type="button" class="btn btn--ghost" id="discard-btn">Descartar</button>
+        <button type="button" class="btn btn--primary" id="save-btn">Guardar cambios</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de servicio -->
+  <dialog class="sheet" id="service-dialog" aria-labelledby="svc-dialog-title">
+    <div class="sheet-card">
+      <div class="sheet-head">
+        <h2 id="svc-dialog-title">Editar servicio</h2>
+        <button type="button" class="icon-btn" id="svc-close" aria-label="Cerrar" title="Cerrar">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form class="sheet-form" id="service-form" novalidate>
+        <div class="field">
+          <label for="svc-name">Nombre</label>
+          <input id="svc-name" class="input" type="text" maxlength="80" placeholder="Ej: Lifting solo" autocomplete="off">
+          <p id="svc-name-error" class="field-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="svc-desc">Descripción <span class="optional">Opcional</span></label>
+          <textarea id="svc-desc" class="textarea" rows="3" maxlength="300" placeholder="Contá en una o dos líneas qué incluye."></textarea>
+          <p class="help">Se muestra en la sección «Servicios» de tu página (en los servicios que tienen tarjeta).</p>
+        </div>
+        <div class="field">
+          <label for="svc-price">Precio</label>
+          <div class="money-wrap">
+            <span class="money-prefix" aria-hidden="true">$</span>
+            <input id="svc-price" class="input" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
+            <span class="money-suffix" aria-hidden="true">ARS</span>
+          </div>
+          <p class="help">En pesos, sin centavos. Dejalo vacío o en 0 si es «a consultar».</p>
+        </div>
+        <div class="switch-row">
+          <div>
+            <strong>Visible en la página</strong>
+            <span>Si lo ocultás, no aparece en el formulario ni en las tarjetas de precios.</span>
+          </div>
+          <button type="button" class="switch" id="svc-active" role="switch" aria-checked="true" aria-label="Visible en la página"><span class="switch-knob"></span></button>
+        </div>
+        <div class="sheet-actions">
+          <button type="button" class="btn btn--ghost" id="svc-cancel">Cancelar</button>
+          <button type="submit" class="btn btn--primary" id="svc-save">Guardar servicio</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  var STORAGE_KEY = 'lashglow_site_v1';
+  var GH_KEY = 'lashglow_github_v1';
+  var CONFIG_FILE = 'site-config.json';
+  var DEFAULT_GH = { owner: 'agustinsadobe77', repo: 'lash-glow', branch: 'main' };
+
+  // Mismo contenido original que usa index.html.
+  var DEFAULT_SITE = {
+    heroCopy: 'Lifting, laminado y perfilado hechos con cuidado y en menos de una hora. Pestañas largas y cejas definidas, sin necesidad de máscara por mucho tiempo.',
+    whatsapp: '5492266467982',
+    instagram: 'lashglow_as',
+    services: [
+      { id: 'lifting', name: 'Lifting solo', description: 'Levanta y curva tus pestañas naturales para una mirada más abierta y larga.', priceArs: 13000, active: true },
+      { id: 'combo', name: 'Lifting + laminado + perfilado', description: 'El combo completo: lifting de pestañas, laminado y perfilado de cejas.', priceArs: 15000, active: true },
+      { id: 'laminado', name: 'Laminado de cejas', description: 'Cejas ordenadas, llenas y con forma, con un acabado prolijo.', priceArs: 0, active: true },
+      { id: 'perfilado', name: 'Perfilado de cejas', description: 'Diseño y limpieza de cejas para enmarcar tu rostro.', priceArs: 0, active: true },
+      { id: 'perfilado-laminado', name: 'Perfilado y laminado', description: 'El combo ideal para unas cejas perfectas y definidas.', priceArs: 5000, active: true },
+      { id: 'permanente', name: 'Permanente', description: 'Consultá por este servicio y te cuento cómo funciona.', priceArs: 0, active: true },
+      { id: 'extensiones', name: 'Extensiones de pestañas', description: 'Realzá tu mirada con pestañas más largas y con volumen. Consultá por los estilos disponibles.', priceArs: 18000, active: true },
+      { id: 'quitar-extensiones', name: 'Quitar extensiones', description: 'Retiro seguro y profesional de extensiones para cuidar tu pestaña natural.', priceArs: 3000, active: true }
+    ]
+  };
+
+  function $(id) { return document.getElementById(id); }
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+  function digitsOnly(v) { return String(v || '').replace(/\D/g, ''); }
+  function formatArs(value) {
+    var n = Math.max(0, Math.round(Number(value) || 0));
+    return '$' + n.toLocaleString('es-AR');
+  }
+
+  function cleanConfig(raw) {
+    var base = clone(DEFAULT_SITE);
+    if (!raw || typeof raw !== 'object') return base;
+    if (typeof raw.heroCopy === 'string' && raw.heroCopy.trim()) base.heroCopy = raw.heroCopy.trim().slice(0, 320);
+    if (raw.whatsapp) {
+      var d = digitsOnly(raw.whatsapp);
+      if (d.length >= 10 && d.length <= 15) base.whatsapp = d;
+    }
+    if (typeof raw.instagram === 'string') base.instagram = raw.instagram.replace(/^@+/, '').trim().slice(0, 60);
+    if (Array.isArray(raw.services)) {
+      base.services = raw.services.filter(function (s) {
+        return s && typeof s.id === 'string' && s.id && typeof s.name === 'string' && s.name.trim();
+      }).map(function (s) {
+        return {
+          id: s.id,
+          name: s.name.trim().slice(0, 80),
+          description: typeof s.description === 'string' ? s.description.trim().slice(0, 300) : '',
+          priceArs: Math.max(0, Math.round(Number(s.priceArs) || 0)),
+          active: s.active !== false
+        };
+      });
+    }
+    return base;
+  }
+
+  function readLocalRaw() {
+    try { return localStorage.getItem(STORAGE_KEY); } catch (e) { return null; }
+  }
+
+  function loadStored() {
+    try {
+      var raw = readLocalRaw();
+      if (!raw) return clone(DEFAULT_SITE);
+      return cleanConfig(JSON.parse(raw));
+    } catch (e) {
+      return clone(DEFAULT_SITE);
+    }
+  }
+
+  function loadGh() {
+    var cfg = { owner: DEFAULT_GH.owner, repo: DEFAULT_GH.repo, branch: DEFAULT_GH.branch, token: '' };
+    try {
+      var parsed = JSON.parse(localStorage.getItem(GH_KEY) || '{}') || {};
+      if (parsed.owner) cfg.owner = String(parsed.owner);
+      if (parsed.repo) cfg.repo = String(parsed.repo);
+      if (parsed.branch) cfg.branch = String(parsed.branch);
+      if (parsed.token) cfg.token = String(parsed.token);
+    } catch (e) { /* usa los valores por defecto */ }
+    return cfg;
+  }
+
+  var state = loadStored();
+  var savedJson = JSON.stringify(state);
+  var publishedJson = null;   // JSON de site-config.json publicado (null = todavía no se pudo leer)
+  var publishedFailed = false;
+  var publishing = false;
+  var ghCfg = loadGh();
+  var editingId = null;
+  var svcActive = true;
+  var toastTimer = null;
+
+  var heroInput = $('hero-copy-input');
+  var whatsappInput = $('cfg-whatsapp');
+  var instagramInput = $('cfg-instagram');
+  var servicesList = $('services-list');
+  var saveBar = $('save-bar');
+  var saveBtn = $('save-btn');
+  var dialog = $('service-dialog');
+  var svcName = $('svc-name');
+  var svcDesc = $('svc-desc');
+  var svcPrice = $('svc-price');
+  var svcActiveBtn = $('svc-active');
+  var ghToken = $('gh-token');
+  var ghOwner = $('gh-owner');
+  var ghRepo = $('gh-repo');
+  var ghBranch = $('gh-branch');
+
+  function isDirty() { return JSON.stringify(state) !== savedJson; }
+
+  function showToast(text, isError) {
+    var t = $('toast');
+    t.textContent = text;
+    t.classList.toggle('is-error', Boolean(isError));
+    t.classList.add('is-visible');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('is-visible'); }, 3400);
+  }
+
+  function setError(id, text) {
+    var el = $(id);
+    if (!el) return;
+    el.textContent = text || '';
+    el.hidden = !text;
+  }
+
+  function clearErrors() {
+    ['hero-error', 'whatsapp-error', 'instagram-error', 'svc-name-error'].forEach(function (id) { setError(id, ''); });
+    heroInput.classList.remove('is-invalid');
+    whatsappInput.classList.remove('is-invalid');
+    instagramInput.classList.remove('is-invalid');
+    svcName.classList.remove('is-invalid');
+  }
+
+  function syncTextFields() {
+    heroInput.value = state.heroCopy;
+    whatsappInput.value = state.whatsapp;
+    instagramInput.value = state.instagram;
+  }
+
+  function updatePublishState() {
+    var chip = $('publish-state');
+    if (!chip) return;
+    var text, pending = true;
+    if (isDirty()) {
+      text = 'Cambios sin guardar';
+    } else if (publishedJson !== null) {
+      if (JSON.stringify(state) === publishedJson) {
+        text = 'Publicado';
+        pending = false;
+      } else {
+        text = 'Cambios sin publicar';
+      }
+    } else {
+      text = publishedFailed ? 'No se pudo verificar' : 'Consultando…';
+    }
+    chip.textContent = text;
+    chip.classList.toggle('is-pending', pending);
+  }
+
+  function updateChrome() {
+    var dirty = isDirty();
+    saveBar.classList.toggle('is-visible', dirty);
+    saveBtn.disabled = !dirty;
+    updatePublishState();
+  }
+
+  function renderServices() {
+    if (!state.services.length) {
+      servicesList.innerHTML = '<p class="help">No tenés servicios cargados. Agregá el primero con «Agregar servicio».</p>';
+      return;
+    }
+    servicesList.innerHTML = state.services.map(function (s) {
+      var price = s.priceArs > 0
+        ? '<span class="price-pill">' + esc(formatArs(s.priceArs)) + '</span>'
+        : '<span class="price-pill price-pill--ask">A consultar</span>';
+      var desc = s.description ? '<p class="svc-desc">' + esc(s.description) + '</p>' : '';
+      var hiddenChip = s.active ? '' : '<span class="chip">Oculto</span>';
+      return '<article class="svc-row' + (s.active ? '' : ' is-hidden-svc') + '" data-id="' + esc(s.id) + '">' +
+        '<div class="svc-main">' +
+          '<div class="svc-title"><h3>' + esc(s.name) + '</h3>' + hiddenChip + '</div>' +
+          desc +
+          '<div class="svc-meta">' + price + '</div>' +
+        '</div>' +
+        '<div class="svc-side">' +
+          '<span class="svc-toggle-label">' + (s.active ? 'Visible' : 'Oculto') + '</span>' +
+          '<button type="button" class="switch" role="switch" aria-checked="' + (s.active ? 'true' : 'false') + '" aria-label="' + (s.active ? 'Ocultar ' : 'Mostrar ') + esc(s.name) + ' en la página" data-act="toggle" data-id="' + esc(s.id) + '"><span class="switch-knob"></span></button>' +
+          '<button type="button" class="icon-btn" data-act="edit" data-id="' + esc(s.id) + '" aria-label="Editar ' + esc(s.name) + '" title="Editar">' +
+            '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>' +
+          '</button>' +
+          '<button type="button" class="icon-btn icon-btn--danger" data-act="delete" data-id="' + esc(s.id) + '" aria-label="Eliminar ' + esc(s.name) + '" title="Eliminar">' +
+            '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6M14 11v6"/></svg>' +
+          '</button>' +
+        '</div>' +
+      '</article>';
+    }).join('');
+  }
+
+  function findService(id) {
+    for (var i = 0; i < state.services.length; i++) {
+      if (state.services[i].id === id) return state.services[i];
+    }
+    return null;
+  }
+
+  function setSvcActiveUI(value) {
+    svcActive = Boolean(value);
+    svcActiveBtn.setAttribute('aria-checked', svcActive ? 'true' : 'false');
+  }
+
+  function openServiceDialog(service) {
+    clearErrors();
+    editingId = service ? service.id : null;
+    $('svc-dialog-title').textContent = service ? 'Editar servicio' : 'Nuevo servicio';
+    svcName.value = service ? service.name : '';
+    svcDesc.value = service ? service.description : '';
+    svcPrice.value = service && service.priceArs > 0 ? Math.round(service.priceArs).toLocaleString('es-AR') : '';
+    setSvcActiveUI(service ? service.active !== false : true);
+    setError('svc-name-error', '');
+    svcName.classList.remove('is-invalid');
+    if (typeof dialog.showModal === 'function') dialog.showModal();
+    else dialog.setAttribute('open', '');
+    setTimeout(function () { svcName.focus(); svcName.select(); }, 30);
+  }
+
+  function closeServiceDialog() {
+    if (dialog.open) dialog.close();
+    else dialog.removeAttribute('open');
+    editingId = null;
+  }
+
+  function newServiceId() {
+    return 'custom-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  }
+
+  // ── Eventos de textos ───────────────────────────────
+  heroInput.addEventListener('input', function () {
+    state.heroCopy = heroInput.value;
+    if (heroInput.classList.contains('is-invalid')) {
+      heroInput.classList.remove('is-invalid');
+      setError('hero-error', '');
+    }
+    updateChrome();
+  });
+
+  whatsappInput.addEventListener('input', function () {
+    var d = digitsOnly(whatsappInput.value).slice(0, 15);
+    if (whatsappInput.value !== d) whatsappInput.value = d;
+    state.whatsapp = d;
+    if (whatsappInput.classList.contains('is-invalid')) {
+      whatsappInput.classList.remove('is-invalid');
+      setError('whatsapp-error', '');
+    }
+    updateChrome();
+  });
+
+  instagramInput.addEventListener('input', function () {
+    state.instagram = instagramInput.value.trim().replace(/^@+/, '');
+    if (instagramInput.classList.contains('is-invalid')) {
+      instagramInput.classList.remove('is-invalid');
+      setError('instagram-error', '');
+    }
+    updateChrome();
+  });
+
+  // ── Lista de servicios (delegación) ──────────────────
+  servicesList.addEventListener('click', function (event) {
+    var btn = event.target.closest('[data-act]');
+    if (!btn) return;
+    var id = btn.getAttribute('data-id');
+    var service = findService(id);
+    if (!service) return;
+    var act = btn.getAttribute('data-act');
+    if (act === 'toggle') {
+      service.active = !service.active;
+      renderServices();
+      updateChrome();
+    } else if (act === 'edit') {
+      openServiceDialog(service);
+    } else if (act === 'delete') {
+      var ok = window.confirm('¿Eliminar «' + service.name + '»? Se va a quitar de tu página al guardar los cambios.' + (service.id.indexOf('custom-') !== 0 ? ' Si era un servicio original, podés recuperarlo con «Restablecer contenido original».' : ''));
+      if (!ok) return;
+      state.services = state.services.filter(function (s) { return s.id !== id; });
+      renderServices();
+      updateChrome();
+    }
+  });
+
+  $('add-service').addEventListener('click', function () { openServiceDialog(null); });
+
+  // ── Modal de servicio ───────────────────────────────
+  svcPrice.addEventListener('input', function () {
+    var d = digitsOnly(svcPrice.value).slice(0, 9);
+    var formatted = d ? Number(d).toLocaleString('es-AR') : '';
+    if (svcPrice.value !== formatted) svcPrice.value = formatted;
+  });
+
+  svcActiveBtn.addEventListener('click', function () { setSvcActiveUI(!svcActive); });
+  $('svc-close').addEventListener('click', closeServiceDialog);
+  $('svc-cancel').addEventListener('click', closeServiceDialog);
+  dialog.addEventListener('click', function (event) {
+    if (event.target === dialog) closeServiceDialog();
+  });
+
+  $('service-form').addEventListener('submit', function (event) {
+    event.preventDefault();
+    var name = svcName.value.trim();
+    if (name.length < 2) {
+      setError('svc-name-error', 'Escribí el nombre del servicio.');
+      svcName.classList.add('is-invalid');
+      svcName.focus();
+      return;
+    }
+    var description = svcDesc.value.trim().slice(0, 300);
+    var priceArs = Math.max(0, Math.round(Number(digitsOnly(svcPrice.value)) || 0));
+    if (editingId) {
+      var current = findService(editingId);
+      if (current) {
+        current.name = name.slice(0, 80);
+        current.description = description;
+        current.priceArs = priceArs;
+        current.active = svcActive;
+      }
+    } else {
+      state.services.push({
+        id: newServiceId(),
+        name: name.slice(0, 80),
+        description: description,
+        priceArs: priceArs,
+        active: svcActive
+      });
+    }
+    closeServiceDialog();
+    renderServices();
+    updateChrome();
+  });
+
+  // ── Guardar / descartar / restablecer ───────────────
+  function validateAndNormalize() {
+    clearErrors();
+    var hero = heroInput.value.trim();
+    if (hero.length < 10) {
+      setError('hero-error', 'Escribí la frase que se muestra debajo del título (al menos 10 caracteres).');
+      heroInput.classList.add('is-invalid');
+      heroInput.focus();
+      return false;
+    }
+    var wa = digitsOnly(whatsappInput.value);
+    if (wa.length < 10 || wa.length > 15) {
+      setError('whatsapp-error', 'Poné el WhatsApp con código de país y área, solo números. Ej: 5492266467982.');
+      whatsappInput.classList.add('is-invalid');
+      whatsappInput.focus();
+      return false;
+    }
+    var ig = instagramInput.value.trim().replace(/^@+/, '');
+    if (ig && !/^[A-Za-z0-9._]+$/.test(ig)) {
+      setError('instagram-error', 'Usá solo letras, números, puntos y guiones bajos (sin @).');
+      instagramInput.classList.add('is-invalid');
+      instagramInput.focus();
+      return false;
+    }
+    for (var i = 0; i < state.services.length; i++) {
+      if (!String(state.services[i].name || '').trim()) {
+        showToast('Hay un servicio sin nombre. Editalo antes de guardar.', true);
+        return false;
+      }
+    }
+
+    state.heroCopy = hero.slice(0, 320);
+    state.whatsapp = wa;
+    state.instagram = ig.slice(0, 60);
+    state.services.forEach(function (s) {
+      s.name = String(s.name).trim().slice(0, 80);
+      s.description = String(s.description || '').trim().slice(0, 300);
+      s.priceArs = Math.max(0, Math.round(Number(s.priceArs) || 0));
+      s.active = s.active !== false;
+    });
+    return true;
+  }
+
+  function saveDraft(showMessage) {
+    if (!validateAndNormalize()) {
+      if (!showMessage) showToast('Revisá los campos marcados antes de continuar.', true);
+      return false;
+    }
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {
+      showToast('No pudimos guardar en este navegador. Revisá que no esté bloqueado el almacenamiento.', true);
+      return false;
+    }
+    savedJson = JSON.stringify(state);
+    syncTextFields();
+    renderServices();
+    updateChrome();
+    if (showMessage) showToast('Cambios guardados en este navegador. Ahora publicalos en «Publicar cambios».');
+    return true;
+  }
+
+  $('save-btn').addEventListener('click', function () {
+    saveDraft(true);
+  });
+
+  $('discard-btn').addEventListener('click', function () {
+    try {
+      state = JSON.parse(savedJson);
+    } catch (e) {
+      state = loadStored();
+    }
+    clearErrors();
+    syncTextFields();
+    renderServices();
+    updateChrome();
+    showToast('Cambios descartados.');
+  });
+
+  $('reset-btn').addEventListener('click', function () {
+    var ok = window.confirm('¿Volver a los textos, servicios y precios originales? Se reemplaza el borrador actual. Después tenés que publicar para que se vea en la página.');
+    if (!ok) return;
+    state = clone(DEFAULT_SITE);
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) { /* sin almacenamiento: igual queda en memoria */ }
+    savedJson = JSON.stringify(state);
+    clearErrors();
+    syncTextFields();
+    renderServices();
+    updateChrome();
+    showToast('Contenido original restablecido. Publicalo para reemplazar la versión publicada.');
+  });
+
+  // ── Publicar cambios ────────────────────────────────
+  function configJson() {
+    return JSON.stringify(state, null, 2) + '\n';
+  }
+
+  function setPublishLog(html, tone) {
+    var el = $('publish-log');
+    if (!el) return;
+    el.innerHTML = html || '';
+    el.classList.toggle('is-error', tone === 'error');
+    el.classList.toggle('is-ok', tone === 'ok');
+  }
+
+  function fetchPublished() {
+    publishedFailed = false;
+    updatePublishState();
+    return fetch(CONFIG_FILE + '?v=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function (raw) {
+        var cfg = cleanConfig(raw);
+        publishedJson = JSON.stringify(cfg);
+        if (!readLocalRaw() && !isDirty()) {
+          state = clone(cfg);
+          savedJson = JSON.stringify(state);
+          syncTextFields();
+          renderServices();
+        }
+        updateChrome();
+      })
+      .catch(function () {
+        publishedFailed = true;
+        updatePublishState();
+      });
+  }
+
+  function downloadConfig() {
+    if (!saveDraft(false)) return;
+    var blob = new Blob([configJson()], { type: 'application/json;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = CONFIG_FILE;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+    setPublishLog('Descargaste <code>site-config.json</code>. Subilo a GitHub en la raíz del repositorio para publicarlo.', 'ok');
+    showToast('site-config.json descargado.');
+  }
+
+  function saveGh() {
+    try { localStorage.setItem(GH_KEY, JSON.stringify(ghCfg)); } catch (e) { /* sin almacenamiento */ }
+  }
+
+  function syncGhFromInputs() {
+    ghCfg.token = ghToken.value.trim();
+    ghCfg.owner = ghOwner.value.trim() || DEFAULT_GH.owner;
+    ghCfg.repo = ghRepo.value.trim() || DEFAULT_GH.repo;
+    ghCfg.branch = ghBranch.value.trim() || DEFAULT_GH.branch;
+    saveGh();
+  }
+
+  function toBase64Utf8(text) {
+    var bytes = new TextEncoder().encode(text);
+    var binary = '';
+    var chunk = 0x8000;
+    for (var i = 0; i < bytes.length; i += chunk) {
+      binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    }
+    return btoa(binary);
+  }
+
+  function ghHeaders(token, raw) {
+    return {
+      'Authorization': 'Bearer ' + token,
+      'Accept': raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28'
+    };
+  }
+
+  function ghFail(res) {
+    return res.json().catch(function () { return {}; }).then(function (data) {
+      var message = (data && data.message) ? data.message : (res.status + ' ' + res.statusText);
+      var err = new Error(message + ' (' + res.status + ')');
+      err.status = res.status;
+      throw err;
+    });
+  }
+
+  function setPublishing(busy) {
+    publishing = busy;
+    var btn = $('publish-github-btn');
+    if (btn) {
+      btn.disabled = busy;
+      btn.textContent = busy ? 'Publicando…' : 'Publicar en GitHub';
+    }
+  }
+
+  function publishToGithub() {
+    if (publishing) return;
+    setError('gh-token-error', '');
+    ghToken.classList.remove('is-invalid');
+
+    if (!saveDraft(false)) return;
+
+    var token = ghToken.value.trim();
+    if (!token) {
+      setError('gh-token-error', 'Pegá tu token de GitHub para publicar automáticamente. Si no lo tenés, usá «Descargar site-config.json».');
+      ghToken.classList.add('is-invalid');
+      ghToken.focus();
+      return;
+    }
+    var owner = ghOwner.value.trim() || DEFAULT_GH.owner;
+    var repo = ghRepo.value.trim() || DEFAULT_GH.repo;
+    var branch = ghBranch.value.trim() || DEFAULT_GH.branch;
+    if (!/^[A-Za-z0-9_.-]+$/.test(owner) || !/^[A-Za-z0-9_.-]+$/.test(repo) || !/^[A-Za-z0-9_./-]+$/.test(branch)) {
+      setPublishLog('Revisá el usuario, el repositorio y la rama de GitHub.', 'error');
+      return;
+    }
+    if (!window.confirm('¿Publicar los cambios en GitHub? La página se actualiza en 1 o 2 minutos.')) return;
+
+    syncGhFromInputs();
+    setPublishing(true);
+    setPublishLog('Verificando el repositorio…');
+
+    var apiBase = 'https://api.github.com/repos/' + encodeURIComponent(owner) + '/' + encodeURIComponent(repo) + '/contents/';
+    var ref = '?ref=' + encodeURIComponent(branch);
+
+    // Primero verificamos que el index.html de GitHub ya lea site-config.json.
+    // Si todavía está la página vieja, publicar solo el JSON haría que Cloudflare vuelva a una versión vieja.
+    fetch(apiBase + 'index.html' + ref, { headers: ghHeaders(token, true), cache: 'no-store' })
+      .then(function (res) {
+        if (res.status === 404) {
+          var missing = new Error('No se encontró index.html en la raíz del repositorio.');
+          missing.status = 404;
+          throw missing;
+        }
+        if (!res.ok) return ghFail(res);
+        return res.text();
+      })
+      .then(function (html) {
+        if (html.indexOf('site-config.json') === -1) {
+          var old = new Error('El index.html de GitHub todavía es la versión vieja.');
+          old.code = 'OLD_INDEX';
+          throw old;
+        }
+        return fetch(apiBase + CONFIG_FILE + ref, { headers: ghHeaders(token, false), cache: 'no-store' });
+      })
+      .then(function (res) {
+        if (res.status === 404) return null;
+        if (!res.ok) return ghFail(res);
+        return res.json();
+      })
+      .then(function (existing) {
+        var body = {
+          message: 'Lash Glow: actualizar precios y servicios',
+          content: toBase64Utf8(configJson()),
+          branch: branch
+        };
+        if (existing && existing.sha) body.sha = existing.sha;
+        setPublishLog('Subiendo site-config.json…');
+        return fetch(apiBase + CONFIG_FILE, {
+          method: 'PUT',
+          headers: Object.assign({ 'Content-Type': 'application/json' }, ghHeaders(token, false)),
+          body: JSON.stringify(body)
+        });
+      })
+      .then(function (res) {
+        if (!res.ok) return ghFail(res);
+        return res.json();
+      })
+      .then(function (commit) {
+        publishedJson = JSON.stringify(state);
+        publishedFailed = false;
+        updateChrome();
+        var url = commit && commit.commit && commit.commit.html_url;
+        var link = url ? ' <a href="' + esc(url) + '" target="_blank" rel="noopener">Ver cambio en GitHub</a>' : '';
+        setPublishLog('Listo: precios y servicios publicados en GitHub. La página se actualiza en 1 o 2 minutos.' + link, 'ok');
+        showToast('Publicado ✓ Se ve en la página en 1 o 2 minutos.');
+      })
+      .catch(function (err) {
+        var hint = '';
+        if (err.code === 'OLD_INDEX') {
+          hint = ' Para no romper la página, primero subí a GitHub los archivos actualizados (index.html, panel.html, admin.html y site-config.json) desde el zip. Después volvé a publicar desde acá.';
+        } else if (err.status === 401) {
+          hint = ' Revisá que el token sea correcto y no esté vencido.';
+        } else if (err.status === 403) {
+          hint = ' Revisá que el token tenga permiso Contents: Read and write sobre este repositorio.';
+        } else if (err.status === 404) {
+          hint = ' Revisá el usuario, el repositorio y la rama.';
+        } else if (err.status === 409) {
+          hint = ' El archivo cambió mientras publicabas: volvé a intentar.';
+        }
+        setPublishLog('No se pudo publicar: ' + esc(err.message) + '.' + esc(hint), 'error');
+        showToast('No se pudo publicar. Mirá el detalle en «Publicar cambios».', true);
+      })
+      .then(function () {
+        setPublishing(false);
+      });
+  }
+
+  ghToken.addEventListener('input', function () {
+    if (ghToken.classList.contains('is-invalid')) {
+      ghToken.classList.remove('is-invalid');
+      setError('gh-token-error', '');
+    }
+    syncGhFromInputs();
+  });
+  ghOwner.addEventListener('change', syncGhFromInputs);
+  ghRepo.addEventListener('change', syncGhFromInputs);
+  ghBranch.addEventListener('change', syncGhFromInputs);
+  $('gh-token-toggle').addEventListener('click', function () {
+    var show = ghToken.type === 'password';
+    ghToken.type = show ? 'text' : 'password';
+    this.textContent = show ? 'Ocultar' : 'Mostrar';
+    this.setAttribute('aria-pressed', show ? 'true' : 'false');
+  });
+  $('publish-github-btn').addEventListener('click', publishToGithub);
+  $('download-config').addEventListener('click', downloadConfig);
+
+  // ── Salir con cambios sin guardar ───────────────────
+  function confirmLeave(event) {
+    if (isDirty() && !window.confirm('Tenés cambios sin guardar. ¿Querés salir sin guardar?')) {
+      event.preventDefault();
+    }
+  }
+  $('view-page-link').addEventListener('click', confirmLeave);
+  window.addEventListener('beforeunload', function (event) {
+    if (!isDirty()) return;
+    event.preventDefault();
+    event.returnValue = '';
+  });
+
+  // Si se guardó desde otra pestaña, refrescamos solo si no hay cambios locales.
+  window.addEventListener('storage', function (event) {
+    if (event.key !== STORAGE_KEY && event.key !== null) return;
+    if (isDirty()) return;
+    state = loadStored();
+    savedJson = JSON.stringify(state);
+    syncTextFields();
+    renderServices();
+    updateChrome();
+  });
+
+  // ── Inicio ──────────────────────────────────────────
+  syncTextFields();
+  renderServices();
+  ghToken.value = ghCfg.token;
+  ghOwner.value = ghCfg.owner;
+  ghRepo.value = ghCfg.repo;
+  ghBranch.value = ghCfg.branch;
+  updateChrome();
+  if (dialog.open) dialog.close();
+  fetchPublished();
+})();
+</script>
+</body>
+</html>

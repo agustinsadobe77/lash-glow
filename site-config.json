@@ -1,0 +1,63 @@
+{
+  "heroCopy": "Lifting, laminado y perfilado hechos con cuidado y en menos de una hora. Pestañas largas y cejas definidas, sin necesidad de máscara por mucho tiempo.",
+  "whatsapp": "5492266467982",
+  "instagram": "lashglow_as",
+  "services": [
+    {
+      "id": "lifting",
+      "name": "Lifting solo",
+      "description": "Levanta y curva tus pestañas naturales para una mirada más abierta y larga.",
+      "priceArs": 13000,
+      "active": true
+    },
+    {
+      "id": "combo",
+      "name": "Lifting + laminado + perfilado",
+      "description": "El combo completo: lifting de pestañas, laminado y perfilado de cejas.",
+      "priceArs": 15000,
+      "active": true
+    },
+    {
+      "id": "laminado",
+      "name": "Laminado de cejas",
+      "description": "Cejas ordenadas, llenas y con forma, con un acabado prolijo.",
+      "priceArs": 0,
+      "active": true
+    },
+    {
+      "id": "perfilado",
+      "name": "Perfilado de cejas",
+      "description": "Diseño y limpieza de cejas para enmarcar tu rostro.",
+      "priceArs": 0,
+      "active": true
+    },
+    {
+      "id": "perfilado-laminado",
+      "name": "Perfilado y laminado",
+      "description": "El combo ideal para unas cejas perfectas y definidas.",
+      "priceArs": 5000,
+      "active": true
+    },
+    {
+      "id": "permanente",
+      "name": "Permanente",
+      "description": "Consultá por este servicio y te cuento cómo funciona.",
+      "priceArs": 0,
+      "active": true
+    },
+    {
+      "id": "extensiones",
+      "name": "Extensiones de pestañas",
+      "description": "Realzá tu mirada con pestañas más largas y con volumen. Consultá por los estilos disponibles.",
+      "priceArs": 18000,
+      "active": true
+    },
+    {
+      "id": "quitar-extensiones",
+      "name": "Quitar extensiones",
+      "description": "Retiro seguro y profesional de extensiones para cuidar tu pestaña natural.",
+      "priceArs": 3000,
+      "active": true
+    }
+  ]
+}

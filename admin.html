@@ -27,11 +27,24 @@ td{padding:10px;border-bottom:1px solid #F3E2DF;vertical-align:middle}
 .Cancelado{background:#F3D9DD;color:#7A3640}
 .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:20px 0}
 #msg{color:#7A3640;min-height:22px;margin:12px 0}
+.edit-box{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;background:#F3E2DF;border:1px solid #E5CFCB;border-radius:18px;padding:16px 18px;margin:16px 0 22px}
+.edit-box strong{display:block;font-size:15px}
+.edit-box span{display:block;color:#6E5A5E;font-size:14px;line-height:1.45}
+.edit-link{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:10px 20px;border-radius:999px;border:1.5px solid #A8606B;background:#A8606B;color:#fff;font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}
+.edit-link:hover{background:#8E4D58;border-color:#8E4D58}
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>Panel de turnos</h1>
+
+  <div class="edit-box">
+    <div>
+      <strong>¿Querés cambiar precios, servicios o textos de la página?</strong>
+      <span>Se editan en el editor de la página y se publican desde ahí.</span>
+    </div>
+    <a class="edit-link" href="/panel">Editar precios y servicios</a>
+  </div>
 
   <div id="login">
     <p>Ingresá tu clave para ver las reservas.</p>
@@ -44,6 +57,7 @@ td{padding:10px;border-bottom:1px solid #F3E2DF;vertical-align:middle}
   <div id="panel" style="display:none">
     <div class="bar">
       <button id="refrescar" type="button">Actualizar</button>
+      <a href="/panel" style="display:inline-flex;align-items:center;min-height:40px;padding:8px 18px;border-radius:999px;border:1.5px solid #A8606B;background:#fff;color:#7A3F49;font-weight:700;font-size:15px;text-decoration:none">Editar precios y servicios</a>
       <label style="display:flex;gap:8px;align-items:center;font-size:15px"><input id="ver-todo" type="checkbox" style="width:auto"> Mostrar también canceladas y pasadas</label>
       <button id="salir" type="button" class="sm">Salir</button>
     </div>
